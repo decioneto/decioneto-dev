@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&family=Chivo:wght@400&family=Inter:wght@300;400&display=swap');
+
+@theme {
+  --font-archivo-narrow: "Archivo Narrow", sans-serif;
+  --font-chivo: "Chivo", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  --color-brand-bg: #241E4E;
+  --color-brand-lime: #E0FF4F;
+  --color-brand-purple: #6155B5;
+}

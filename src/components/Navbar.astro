@@ -1,0 +1,100 @@
+---
+import { FlameKindling } from '@lucide/astro';
+---
+
+<nav class="relative flex items-center gap-[24px] pb-4" id="main-nav" transition:persist>
+  <a href="/" class="nav-link flex items-center justify-center hover:opacity-80 transition-opacity active" aria-label="Home" data-link="home">
+    <FlameKindling size={18} class="text-white" />
+  </a>
+  
+  <ul class="flex gap-[24px]">
+    <li>
+      <a href="#sobre" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="sobre">
+        Sobre
+      </a>
+    </li>
+    <li>
+      <a href="#projetos" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="projetos">
+        Projetos
+      </a>
+    </li>
+    <li>
+      <a href="#artigos" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="artigos">
+        Artigos
+      </a>
+    </li>
+    <li>
+      <a href="#contato" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="contato">
+        Contato
+      </a>
+    </li>
+  </ul>
+
+  <div 
+    id="nav-indicator" 
+    class="absolute bottom-2 h-[1px] bg-brand-lime transition-all duration-300 ease-in-out pointer-events-none"
+    style="left: 0; width: 0; transform: translateX(0);"
+  ></div>
+</nav>
+
+<script>
+  function moveIndicator(element: HTMLElement) {
+    const nav = document.getElementById('main-nav');
+    const indicator = document.getElementById('nav-indicator');
+    const links = document.querySelectorAll('.nav-link');
+    
+    if (!nav || !indicator) return;
+
+    const rect = element.getBoundingClientRect();
+    const navRect = nav.getBoundingClientRect();
+    
+    const left = rect.left - navRect.left;
+    
+    indicator.style.width = `${rect.width}px`;
+    indicator.style.transform = `translateX(${left}px)`;
+    
+    links.forEach(link => {
+      link.classList.remove('text-white');
+      link.classList.add('text-[#FEFFFE]/24');
+    });
+    
+    if (element.getAttribute('data-link') !== 'home') {
+      element.classList.remove('text-[#FEFFFE]/24');
+      element.classList.add('text-white');
+    }
+  }
+
+  function initNav() {
+    const nav = document.getElementById('main-nav');
+    const links = document.querySelectorAll('.nav-link');
+    
+    if (!nav || links.length === 0) return;
+
+    const activeLink = document.querySelector('.nav-link.active') as HTMLElement | null;
+    const initialLink = activeLink || (links[0] as HTMLElement);
+
+    if (initialLink) {
+      setTimeout(() => moveIndicator(initialLink), 10);
+    }
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        moveIndicator(link as HTMLElement);
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      const currentActive = (document.querySelector('.nav-link.text-white') as HTMLElement | null) || (links[0] as HTMLElement);
+      if (currentActive) moveIndicator(currentActive);
+    });
+  }
+
+  initNav();
+  document.addEventListener('astro:after-swap', initNav);
+</script>
+
+<style>
+  .nav-link {
+    @apply transition-colors duration-300;
+  }
+</style>

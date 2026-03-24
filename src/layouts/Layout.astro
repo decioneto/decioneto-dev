@@ -1,3 +1,8 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import "../styles/global.css";
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -7,8 +12,9 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Astro Basics</title>
+		<ClientRouter />
 	</head>
-	<body>
+	<body class="bg-brand-bg min-h-screen">
 		<slot />
 	</body>
 </html>
