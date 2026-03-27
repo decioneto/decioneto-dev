@@ -15,7 +15,7 @@ This document defines the architectural patterns, technology stack, and developm
   - `src/layouts/`: Page wrappers and shared structures.
   - `src/pages/`: File-based routing.
   - `src/styles/`: Global CSS and Tailwind directives.
-- **Styling:** Use utility-first Tailwind classes. Configured via `@tailwindcss/vite` and `src/styles/global.css`.
+- **Styling:** Use utility-first Tailwind classes. Configured via `@tailwindcss/vite` and `src/styles/global.css`. Prefer standard Tailwind spacing values (e.g., `mb-4`, `p-8`) over arbitrary pixel values (e.g., `mb-[16px]`) whenever possible.
 
 ## Development Standards
 - **Naming:** 

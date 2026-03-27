@@ -9,22 +9,22 @@ import { FlameKindling } from '@lucide/astro';
   
   <ul class="flex gap-[24px]">
     <li>
-      <a href="#sobre" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="sobre">
+      <a href="/sobre" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="sobre">
         Sobre
       </a>
     </li>
     <li>
-      <a href="#projetos" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="projetos">
+      <a href="/projetos" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="projetos">
         Projetos
       </a>
     </li>
     <li>
-      <a href="#artigos" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="artigos">
+      <a href="/artigos" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="artigos">
         Artigos
       </a>
     </li>
     <li>
-      <a href="#contato" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="contato">
+      <a href="/contato" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="contato">
         Contato
       </a>
     </li>
@@ -70,8 +70,17 @@ import { FlameKindling } from '@lucide/astro';
     
     if (!nav || links.length === 0) return;
 
-    const activeLink = document.querySelector('.nav-link.active') as HTMLElement | null;
-    const initialLink = activeLink || (links[0] as HTMLElement);
+    const currentPath = window.location.pathname;
+    let activeLink = null;
+
+    links.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === currentPath || (currentPath.startsWith(href) && href !== '/')) {
+        activeLink = link;
+      }
+    });
+
+    const initialLink = (activeLink as HTMLElement | null) || (links[0] as HTMLElement);
 
     if (initialLink) {
       setTimeout(() => moveIndicator(initialLink), 10);
