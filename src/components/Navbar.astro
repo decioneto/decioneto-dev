@@ -18,7 +18,7 @@ import { FlameKindling } from '@lucide/astro';
         Projetos
       </a>
     </li>
-    <li>
+    <!-- <li>
       <a href="/artigos" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="artigos">
         Artigos
       </a>
@@ -27,7 +27,7 @@ import { FlameKindling } from '@lucide/astro';
       <a href="/contato" class="nav-link text-[#FEFFFE]/24 font-chivo text-[14px] leading-[1.19] hover:text-white transition-colors" data-link="contato">
         Contato
       </a>
-    </li>
+    </li> -->
   </ul>
 
   <div 
@@ -71,11 +71,11 @@ import { FlameKindling } from '@lucide/astro';
     if (!nav || links.length === 0) return;
 
     const currentPath = window.location.pathname;
-    let activeLink = null;
+    let activeLink: Element | null = null;
 
     links.forEach(link => {
       const href = link.getAttribute('href');
-      if (href === currentPath || (currentPath.startsWith(href) && href !== '/')) {
+      if (href && (href === currentPath || (currentPath.startsWith(href) && href !== '/'))) {
         activeLink = link;
       }
     });

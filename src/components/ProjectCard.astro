@@ -1,0 +1,137 @@
+---
+import { ChevronDown, ArrowRight } from '@lucide/astro';
+import githubIcon from '../assets/github.svg';
+
+interface Props {
+  title: string;
+  description: string;
+  stack: string[];
+  projectDetails: string;
+  problemDetails: string;
+  solutionDetails: string;
+  githubUrl?: string;
+  deployUrl?: string;
+}
+
+const {
+  title,
+  description,
+  stack,
+  projectDetails,
+  problemDetails,
+  solutionDetails,
+  githubUrl = "#",
+  deployUrl = "#"
+} = Astro.props;
+---
+
+<div class="project-card flex flex-col w-full max-w-[495px] gap-4">
+  <h3 class="text-[#FEFFFE] font-chivo font-bold text-[18px]">
+    {title}
+  </h3>
+
+  <p class="text-[rgba(255,255,255,0.6)] font-chivo font-normal text-[14px] ">
+    {description}
+  </p>
+
+  <div class="flex flex-col gap-2 mb-4">
+    <h4 class="text-white font-chivo font-bold text-[14px]">Stack</h4>
+    <div class="flex flex-wrap gap-[8px]">
+      {stack.map((item) => (
+        <span class="bg-brand-lime text-brand-purple font-chivo font-bold text-[12px] leading-[1.19] px-[8px] py-[4px] rounded-[26px]">
+          {item}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div>
+    <a 
+      href={deployUrl} 
+      class="inline-flex items-center justify-center gap-[4px] bg-brand-purple text-[#FEFFFE] font-archivo-narrow font-bold text-[14px] leading-[1.35] uppercase px-[12px] h-[32px] rounded-[4px] hover:brightness-110 transition-all active:scale-95"
+    >
+      Conheça
+      <ArrowRight size={16} />
+    </a>
+  </div>
+
+  <button 
+    class="details-toggle flex items-center gap-1 text-[#9589EA] font-chivo font-normal text-[14px] cursor-pointer hover:opacity-80 transition-opacity"
+    aria-expanded="false"
+  >
+    <ChevronDown size={16} class="transition-transform duration-300" />
+    <span>Ver detalhes</span>
+  </button>
+
+  <div class="details-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+    <div class="p-4 border border-brand-purple rounded-md flex flex-col gap-4">
+      <div>
+        <h5 class="text-brand-purple font-chivo font-normal text-[14px]">O Projeto</h5>
+        <p class="text-[rgba(255,255,255,0.6)] font-chivo font-normal text-[14px] whitespace-pre-line">
+          {projectDetails}
+        </p>
+      </div>
+
+      <div>
+        <h5 class="text-brand-purple font-chivo font-normal text-[14px]">O Problema</h5>
+        <p class="text-[rgba(255,255,255,0.6)] font-chivo font-normal text-[14px]">
+          {problemDetails}
+        </p>
+      </div>
+
+      <div>
+        <h5 class="text-brand-purple font-chivo font-normal text-[14px]">A solução</h5>
+        <p class="text-[rgba(255,255,255,0.6)] font-chivo font-normal text-[14px]">
+          {solutionDetails}
+        </p>
+      </div>
+
+      <div class="mt-[10px]">
+        <a 
+          href={githubUrl} 
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-[4px] bg-[#120D32] text-[#FEFFFE] font-archivo-narrow font-bold text-[14px] leading-[1.35] uppercase px-[12px] h-[32px] rounded-[4px] hover:brightness-110 transition-all"
+        >
+          <img src={githubIcon.src} alt="GitHub" class="w-6 h-6" />
+          acesse o projeto
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setupProjectDetails() {
+    const cards = document.querySelectorAll('.project-card');
+    
+    cards.forEach(card => {
+      const toggle = card.querySelector('.details-toggle');
+      const content = card.querySelector('.details-content') as HTMLElement;
+      const chevron = toggle?.querySelector('svg');
+      const text = toggle?.querySelector('span');
+      
+      if (!toggle || !content) return;
+
+      toggle.addEventListener('click', () => {
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        
+        if (isExpanded) {
+          content.style.maxHeight = '0px';
+          toggle.setAttribute('aria-expanded', 'false');
+          if (chevron) chevron.style.transform = 'rotate(0deg)';
+          if (text) text.textContent = 'Ver detalhes';
+        } else {
+          content.style.maxHeight = content.scrollHeight + 'px';
+          toggle.setAttribute('aria-expanded', 'true');
+          if (chevron) chevron.style.transform = 'rotate(180deg)';
+          if (text) text.textContent = 'Fechar detalhes';
+        }
+      });
+    });
+  }
+
+  setupProjectDetails();
+
+  document.addEventListener('astro:after-swap', setupProjectDetails);
+</script>

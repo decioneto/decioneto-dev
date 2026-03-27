@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+
+const projects = [
+  {
+    title: "Sistema de RPG de mesa interativo",
+    description: "Tenha a experiência de jogar RPG e participar de campanhas de forma interativa e online. Monte seu personagem, defina seus atributos e perícias e evolua ao longo da aventura. Explore novos lugares, encontre itens, armas e armaduras e interaja com NPCs para negociar e avançar na história.",
+    stack: ["Next", "Typescript", "Tailwind"],
+    projectDetails: `Plataforma web que permite aos usuários vivenciarem campanhas de RPG de forma interativa diretamente no navegador. A aplicação possibilita a criação de personagens com diferentes classes, raças e atributos, permitindo que cada jogador desenvolva uma jornada única dentro da história.
+    Durante a aventura, o jogador completa objetivos, encontra novos itens, armas e armaduras e interage com personagens do mundo do jogo. A narrativa é apresentada por meio de textos, ilustrações, vídeos e mapas, enquanto o usuário toma decisões que influenciam diretamente o desenvolvimento da história.
+    O sistema também possui um chat integrado que permite ao jogador interagir com NPCs, buscar informações, realizar testes de perícia e negociar itens ou recursos dentro da campanha.`,
+    problemDetails: "Jogar RPG de mesa geralmente exige reunir um grupo de pessoas e contar com alguém que domine as regras e conduza a campanha. Isso dificulta o acesso à experiência para quem não tem disponibilidade ou um grupo fixo para jogar.",
+    solutionDetails: "A aplicação permite que qualquer usuário vivencie uma campanha de RPG de forma individual e online. Com sistemas de atributos, progressão e inventário, o jogador pode evoluir seu personagem, tomar decisões e seguir diferentes caminhos dentro da história sem depender de um grupo ou mestre.",
+    githubUrl: "#",
+    deployUrl: "#"
+  }
+];
+---
+
+<Layout title="Projetos | Décio Neto">
+  <section id="projetos" class="max-w-4xl mx-auto px-6 pb-20 flex flex-col items-center max-h-[800px] overflow-y-auto custom-scrollbar">
+    <div class="w-full max-w-[495px]">
+      <div class="flex flex-col gap-20">
+        {projects.map((project) => (
+          <ProjectCard {...project} />
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+</style>
